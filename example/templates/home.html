@@ -1,0 +1,19 @@
+{% extends "passkey_auth/base.html" %}
+
+{% block title %}django-passkey-auth example{% endblock %}
+
+{% block content %}
+<h1>django-passkey-auth example</h1>
+
+{% if user.is_authenticated %}
+  <p>Signed in as <strong>{{ user.get_username }}</strong>.</p>
+  <p><a href="{% url 'passkey_auth:manage' %}">Manage your passkeys</a></p>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Sign out</button>
+  </form>
+{% else %}
+  <p>You are not signed in.</p>
+  <p><a href="{% url 'login' %}">Sign in</a></p>
+{% endif %}
+{% endblock %}

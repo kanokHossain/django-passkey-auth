@@ -1,0 +1,96 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "django-passkey-auth"
+dynamic = ["version"]
+description = "Passkey (WebAuthn) registration and passwordless login for Django."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Kanok Hossain" }]
+keywords = ["django", "passkey", "passkeys", "webauthn", "fido2", "passwordless", "authentication"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Session",
+    "Topic :: Security",
+]
+dependencies = [
+    "Django>=4.2",
+    "webauthn>=2.2,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-django>=4.8",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/kanokHossain/django-passkey-auth"
+Issues = "https://github.com/kanokHossain/django-passkey-auth/issues"
+Changelog = "https://github.com/kanokHossain/django-passkey-auth/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/passkey_auth/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/passkey_auth"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/passkey_auth",
+    "tests",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "SECURITY.md",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers --cov=passkey_auth --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+source = ["passkey_auth"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["src/passkey_auth/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "C4", "RUF"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"example/**" = ["S105"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["passkey_auth"]

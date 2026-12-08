@@ -1,0 +1,6 @@
+{% load static %}<script src="{% static 'passkey_auth/passkey.js' %}" defer
+  data-registration-begin-url="{% url 'passkey_auth:registration_begin' %}"
+  data-registration-complete-url="{% url 'passkey_auth:registration_complete' %}"
+  data-authentication-begin-url="{% url 'passkey_auth:authentication_begin' %}"
+  data-authentication-complete-url="{% url 'passkey_auth:authentication_complete' %}"
+  data-list-url="{% url 'passkey_auth:list' %}"></script>

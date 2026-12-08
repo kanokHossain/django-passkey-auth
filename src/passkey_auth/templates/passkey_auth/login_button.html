@@ -1,0 +1,13 @@
+{% comment %}
+  Passwordless login button. Include it on any page:
+    {% include "passkey_auth/login_button.html" %}
+  Pass a redirect target with: {% include "passkey_auth/login_button.html" with next=request.GET.next %}
+{% endcomment %}
+<div class="passkey-login">
+  {% csrf_token %}
+  <button type="button" class="passkey-login__button" data-passkey-login data-passkey-next="{{ next|default:'' }}">
+    Sign in with a passkey
+  </button>
+  <p class="passkey-login__status" data-passkey-status role="status" aria-live="polite"></p>
+</div>
+{% include "passkey_auth/script.html" %}

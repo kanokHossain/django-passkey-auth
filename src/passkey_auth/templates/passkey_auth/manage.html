@@ -1,0 +1,36 @@
+{% extends "passkey_auth/base.html" %}
+
+{% block title %}Your passkeys{% endblock %}
+
+{% block content %}
+<h1>Your passkeys</h1>
+
+{% if passkeys %}
+<table>
+  <thead>
+    <tr><th>Name</th><th>Added</th><th>Last used</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for passkey in passkeys %}
+    <tr>
+      <td>{{ passkey.name }}</td>
+      <td>{{ passkey.created_at|date:"SHORT_DATE_FORMAT" }}</td>
+      <td>{% if passkey.last_used_at %}{{ passkey.last_used_at|timesince }} ago{% else %}Never{% endif %}</td>
+      <td><button type="button" data-passkey-delete="{{ passkey.pk }}">Remove</button></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You have not added any passkeys yet.</p>
+{% endif %}
+
+<h2>Add a passkey</h2>
+{% csrf_token %}
+<label for="passkey-name">Name</label>
+<input id="passkey-name" type="text" maxlength="100" placeholder="For example: Work laptop">
+<button type="button" data-passkey-register data-passkey-name-input="#passkey-name">Add passkey</button>
+<p data-passkey-status role="status" aria-live="polite"></p>
+
+{% include "passkey_auth/script.html" %}
+{% endblock %}
